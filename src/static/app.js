@@ -25,6 +25,47 @@ document.addEventListener("DOMContentLoaded", () => {
   const loginForm = document.getElementById("login-form");
   const closeLoginModal = document.querySelector(".close-login-modal");
   const loginMessage = document.getElementById("login-message");
+  const themeToggle = document.getElementById("theme-toggle");
+  const themeToggleLabel = document.getElementById("theme-toggle-label");
+  const themeIcon = themeToggle.querySelector(".theme-icon");
+
+  function applyTheme(theme) {
+    document.documentElement.dataset.theme = theme;
+    themeToggle.setAttribute("aria-pressed", String(theme === "dark"));
+    themeToggle.setAttribute(
+      "aria-label",
+      `Switch to ${theme === "dark" ? "light" : "dark"} mode`
+    );
+    themeToggleLabel.textContent = theme === "dark" ? "Light mode" : "Dark mode";
+    themeIcon.textContent = theme === "dark" ? "☀️" : "🌙";
+  }
+
+  function initializeTheme() {
+    let savedTheme = "light";
+
+    try {
+      const preference = localStorage.getItem("themePreference");
+      if (preference === "dark" || preference === "light") {
+        savedTheme = preference;
+      }
+    } catch (error) {
+      console.error("Error reading saved theme", error);
+    }
+
+    applyTheme(savedTheme);
+  }
+
+  themeToggle.addEventListener("click", () => {
+    const theme =
+      document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+    applyTheme(theme);
+
+    try {
+      localStorage.setItem("themePreference", theme);
+    } catch (error) {
+      console.error("Error saving theme preference", error);
+    }
+  });
 
   // Activity categories with corresponding colors
   const activityTypes = {
@@ -714,16 +755,6 @@ document.addEventListener("DOMContentLoaded", () => {
         </div>
       `;
       document.body.appendChild(confirmDialog);
-
-      // Style the buttons
-      const cancelBtn = confirmDialog.querySelector("#cancel-button");
-      const confirmBtn = confirmDialog.querySelector("#confirm-button");
-
-      cancelBtn.style.backgroundColor = "#f1f1f1";
-      cancelBtn.style.color = "#333";
-
-      confirmBtn.style.backgroundColor = "#dc3545";
-      confirmBtn.style.color = "white";
     }
 
     // Set the message
@@ -883,6 +914,7 @@ document.addEventListener("DOMContentLoaded", () => {
   };
 
   // Initialize app
+  initializeTheme();
   checkAuthentication();
   initializeFilters();
   fetchActivities();
