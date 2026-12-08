@@ -1,7 +1,7 @@
 name: Step 4
 
 on:
-  pull_request:
+  pull_request_target:
     branches:
       - main
     types:
@@ -21,7 +21,8 @@ env:
 
 jobs:
   find_exercise:
-    if: github.head_ref != 'prepare-environment'
+    # Keep this workflow on trusted base-branch code; do not check out PR code.
+    if: github.event.pull_request.merged == true && github.head_ref != 'prepare-environment'
     name: Find Exercise Issue
     uses: skills/exercise-toolkit/.github/workflows/find-exercise-issue.yml@v0.9.1
 
