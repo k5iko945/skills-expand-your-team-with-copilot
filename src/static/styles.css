@@ -2,9 +2,11 @@
 :root {
   /* Primary colors */
   --primary: #1a237e;
+  --primary-button: var(--primary);
   --primary-light: #534bae;
   --primary-dark: #000051;
   --primary-text: #ffffff;
+  --header-background: var(--primary);
 
   /* Secondary colors */
   --secondary: #ff6f00;
@@ -27,9 +29,42 @@
   --warning: #ff9800;
   --warning-light: #fff3cd;
   --error: #c62828;
+  --error-button: #c62828;
   --error-light: #ffebee;
   --info: #0c5460;
   --info-light: #d1ecf1;
+}
+
+:root[data-theme="dark"] {
+  --primary: #aab4ff;
+  --primary-button: #3949ab;
+  --primary-light: #596bc5;
+  --primary-dark: #283593;
+  --primary-text: #ffffff;
+  --header-background: #283593;
+
+  --secondary: #ff9a45;
+  --secondary-light: #ffb36b;
+  --secondary-dark: #d65b00;
+  --secondary-text: #211307;
+
+  --background: #121318;
+  --surface: #1d1f27;
+  --text-primary: #e6e7ed;
+  --text-secondary: #b1b3c2;
+  --border: #3b3d48;
+  --border-light: #2a2c35;
+  --border-focus: #555866;
+
+  --success: #81c784;
+  --success-light: #1b3325;
+  --warning: #ffb74d;
+  --warning-light: #3b2e14;
+  --error: #ef9a9a;
+  --error-button: #b71c1c;
+  --error-light: #3d2024;
+  --info: #80deea;
+  --info-light: #17353a;
 }
 
 * {
@@ -54,7 +89,7 @@ header {
   text-align: center;
   padding: 12px 0;
   margin-bottom: 15px;
-  background-color: var(--primary);
+  background-color: var(--header-background);
   color: var(--primary-text);
   border-radius: 5px;
   box-shadow: 0 3px 6px rgba(0, 0, 0, 0.16);
@@ -195,8 +230,8 @@ section h3 {
   position: absolute;
   top: 8px;
   right: 8px;
-  background: #e8eaf6;
-  color: #3949ab;
+  background: var(--border-light);
+  color: var(--primary);
   font-size: 0.65rem;
   font-weight: bold;
   padding: 2px 6px;
@@ -288,7 +323,7 @@ section h3 {
 }
 
 button {
-  background-color: var(--primary);
+  background-color: var(--primary-button);
   color: white;
   border: none;
   padding: 6px 12px;
@@ -296,6 +331,25 @@ button {
   border-radius: 4px;
   cursor: pointer;
   transition: background-color 0.2s;
+}
+
+.cancel-btn {
+  background-color: var(--border);
+  color: var(--text-primary);
+}
+
+.confirm-btn {
+  background-color: var(--error-button);
+  color: white;
+}
+
+input {
+  background-color: var(--surface);
+  color: var(--text-primary);
+}
+
+input::placeholder {
+  color: var(--text-secondary);
 }
 
 /* Tooltip styles */
@@ -504,7 +558,7 @@ footer {
   width: 36px;
   height: 100%; /* Make button match input height */
   min-height: 32px; /* Ensure minimum clickable area */
-  background: var(--primary);
+  background: var(--primary-button);
   color: white;
   border: none;
   border-radius: 0 20px 20px 0;
@@ -561,7 +615,7 @@ footer {
 .category-filter.active,
 .day-filter.active,
 .time-filter.active {
-  background-color: var(--primary);
+  background-color: var(--primary-button);
   color: white;
   border-color: var(--primary-dark);
 }
@@ -617,6 +671,9 @@ footer {
   position: absolute;
   top: 10px;
   right: 15px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
 }
 
 #user-status {
@@ -663,4 +720,21 @@ footer {
 
 #logout-button:hover {
   background-color: rgba(255, 255, 255, 0.3);
+}
+
+:root[data-theme="dark"] .icon-button,
+:root[data-theme="dark"] #logout-button {
+  color: var(--primary-text);
+  background-color: rgba(0, 0, 0, 0.12);
+}
+
+:root[data-theme="dark"] .icon-button:hover,
+:root[data-theme="dark"] #logout-button:hover {
+  background-color: rgba(0, 0, 0, 0.2);
+}
+
+@media (max-width: 500px) {
+  header {
+    padding-top: 52px;
+  }
 }
