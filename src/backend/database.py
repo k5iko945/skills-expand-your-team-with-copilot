@@ -25,12 +25,18 @@ def init_database():
         for name, details in initial_activities.items():
             activities_collection.insert_one({"_id": name, **details})
     else:
+        manga_maniacs = initial_activities["Manga Maniacs"]
         activities_collection.update_one(
             {"_id": "Manga Maniacs"},
             {
+                "$set": {"description": manga_maniacs["description"]},
                 "$setOnInsert": {
                     "_id": "Manga Maniacs",
-                    **initial_activities["Manga Maniacs"]
+                    **{
+                        key: value
+                        for key, value in manga_maniacs.items()
+                        if key != "description"
+                    }
                 }
             },
             upsert=True
@@ -176,7 +182,7 @@ initial_activities = {
         "participants": ["william@mergington.edu", "jacob@mergington.edu"]
     },
     "Manga Maniacs": {
-        "description": "Explore the fantastic stories of the most interesting characters from Japanese Manga (graphic novels).",
+        "description": "Turn the page and dive into Japanese manga—follow unforgettable characters through bold adventures, surprising twists, and worlds you won't want to leave.",
         "schedule": "Tuesdays at 7:00 PM",
         "schedule_details": {
             "days": ["Tuesday"],
